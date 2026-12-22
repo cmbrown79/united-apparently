@@ -1,6 +1,14 @@
 html:has(#book[open]){overflow:hidden}
 #book{margin:0;inset:0;border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:radial-gradient(ellipse at 50% 0%,#234340,#071517);color:var(--paper);font:16px Body, sans-serif}
-#book[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+#book[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px}
+#acq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 10px;padding:0 4vw}
+#acq button,#acq a{padding:6px 8px;min-height:34px;font:15px Body,sans-serif;color:var(--paper);background:none;border:0;text-decoration:none;cursor:pointer}
+#acq button:hover,#acq a:hover{color:var(--tint)}
+#acq .dot{opacity:.6}
+#sharenote{flex-basis:100%;text-align:center;font:13px Mono,monospace;opacity:.85}
+#sharenote:empty{display:none}
+#acq.final #getnext{background:var(--verm);color:#fff;border-radius:3px;padding:8px 16px;font-weight:700}
+#acq.final #getnext:hover{color:#fff}
 #book::backdrop{background:#071517}
 .toolbar,.footbar{display:flex;align-items:center;justify-content:space-between;padding:10px 4vw;gap:6px}
 .toolbar{padding-top:max(10px,env(safe-area-inset-top))}

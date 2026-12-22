@@ -1,8 +1,20 @@
 (()=>{
+ // Next-issue acquisition — bump these two lines at each release.
+ const SUBSCRIBE_URL='https://unitedapparently.substack.com/subscribe';
+ const NEXT_LABEL='Get No. 02 free';
  const by=id=>document.getElementById(id),dlg=by('book'),jump=by('jump'),fold=by('leaves'),box=by('sheetbox');
- let current=1,first=1,end=1;
+ const getnext=by('getnext');
+ if(getnext){getnext.href=SUBSCRIBE_URL;getnext.textContent=NEXT_LABEL}
+ let current=1,first=1,end=1,closingFromPop=false;
  for(const page of plates)jump.add(new Option(String(page.n).padStart(2,'0')+'   '+page.title,page.n));
- function openPage(n){
+ function syncURL(n,mode){
+  if(mode==='none')return;
+  const target='#p'+n;
+  if(location.hash===target)return;
+  if(mode==='replace')history.replaceState({uaPage:n},'',target);
+  else history.pushState({uaPage:n},'',target);
+ }
+ function openPage(n,mode='push'){
   if(!Number.isInteger(n)||n<1||n>plates.length)return;
   current=n;
   if(!dlg.open){window.onOpenBook();dlg.showModal()}
@@ -29,7 +41,10 @@
   }
   by('num').textContent=(two?first+'–'+end:first)+' / '+plates.length;
   by('prev').disabled=first===1;by('next').disabled=end===plates.length;
-  box.scrollTo(0,0)
+  const acq=by('acq');if(acq)acq.classList.toggle('final',end===plates.length);
+  const note=by('sharenote');if(note)note.textContent='';
+  box.scrollTo(0,0);
+  syncURL(n,mode);
  }
  function zoom(e){
    const x=e&&e.target.closest('.leaf')?e.target.closest('.leaf'):null;
@@ -40,17 +55,42 @@
  }
  fold.onclick=e=>{if(!e.target.closest('a'))zoom(e)};
  by('zoom').onclick=zoom;by('prev').onclick=()=>openPage(first-1);by('next').onclick=()=>openPage(end+1);
- by('return').onclick=()=>dlg.close();dlg.onclose=()=>window.onCloseBook(current);
+ by('return').onclick=()=>dlg.close();
+ dlg.onclose=()=>{
+  window.onCloseBook(current);
+  if(closingFromPop){closingFromPop=false;return}
+  if(/^#p\d+$/.test(location.hash))history.pushState({uaPage:0},'','#counter');
+ };
  jump.onchange=()=>openPage(Number(jump.value));
  dlg.addEventListener('keydown',e=>{
   e.stopPropagation();if(e.target===jump)return;
   if(e.key==='ArrowRight')openPage(end+1);if(e.key==='ArrowLeft')openPage(first-1)
  });
- window.addEventListener('resize',()=>{if(dlg.open)openPage(current)});
+ window.addEventListener('resize',()=>{if(dlg.open)openPage(current,'none')});
+ window.addEventListener('popstate',()=>{
+  const m=location.hash.match(/^#p([1-9]|1[0-9]|2[0-8])$/);
+  if(m){openPage(Number(m[1]),'none');return}
+  if(dlg.open){closingFromPop=true;dlg.close()}
+ });
+ // Pass this page sideways — share the canonical root URL for this page.
+ by('share').onclick=async()=>{
+  const url=new URL('/',location.href);url.hash='p'+current;
+  const shareUrl=url.href,note=by('sharenote');
+  const title='United, Apparently. · p. '+current+' — '+plates[current-1].title;
+  if(navigator.share){
+   try{await navigator.share({title,url:shareUrl});return}
+   catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{
+   await navigator.clipboard.writeText(shareUrl);
+   note.textContent='Link copied — pass it sideways';
+   setTimeout(()=>{if(note.textContent==='Link copied — pass it sideways')note.textContent=''},2600);
+  }catch{note.textContent=shareUrl}
+ };
  // A new-tab link to a printed page bypasses the entrance. Ordinary clicks
  // still use the original in-page reader and its in-memory bookmark.
  const deepLink=location.hash.match(/^#p([1-9]|1[0-9]|2[0-8])$/);
- if(deepLink)openPage(Number(deepLink[1]));
+ if(deepLink)openPage(Number(deepLink[1]),'replace');
  document.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a||a.closest('#book'))return;
    const page=a.getAttribute('href').match(/reader\/\?entrance=1#p(\d+)/);
