@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b1d">
+<meta name="description" content="Follow Finn’s red mitten through Old Trafford to Jean, Lost Property, Room 05. The Christmas number of United, Apparently. An independent illustrated football periodical.">
+<title>Beneath Old Trafford · United, Apparently.</title>
+<link rel="icon" type="image/svg+xml" href="finn.svg">
+<link rel="preload" href="art/trafford.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="entrance.css">
+<link rel="stylesheet" href="reader/reader.css">
+</head>
+<body>
+<main id="journey">
+ <div class="screen" id="screen">
+  <canvas id="stage" aria-hidden="true"></canvas><div class="ink"></div>
+  <header>
+   <button type="button" id="home" class="edition" aria-label="Return to Old Trafford"><span class="bars"></span><span id="mark">Nº 01 <i>/</i> Christmas 2026</span></button>
+   <nav aria-label="Magazine">
+    <button type="button" id="sound" aria-label="Enable sound" aria-pressed="false" title="Sound off">
+     <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 9H7L13 4V20L7 15H2Z"/><path class="off" d="M18 9L24 15M24 9L18 15"/><path class="on" d="M17 8Q21 12 17 16M20 5Q27 12 20 19"/></svg>
+     <span>Sound off</span>
+    </button>
+    <a class="ticket" id="read" href="reader/?entrance=1#p1"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 6Q7.5 3 2 4V18Q7.5 17 12 20Q16.5 17 22 18V4Q16.5 3 12 6V20"/></svg><span>Read the issue</span></a>
+   </nav>
+  </header>
+  <div class="sr"><h1>United, Apparently.</h1><p>An independent illustrated football periodical.</p><p>In the 88th minute, everyone in Row H stands up. Finn’s little red mitten falls between the steps. It sails past the Press Room, the Trophy Room, Historical Expectations and the Transfer Window. At the Lost Property counter, Jean pins it to its mate and attaches a tag. LP 118. Finn.</p><p>Scroll either way, use the timeline or press Play. Space plays or pauses. Home and End go to the beginning and end.</p></div>
+  <div id="loading" aria-live="polite"><img width="35" height="49" src="finn.svg" alt=""><span>Opening the turnstiles…</span></div>
+  <div id="shelf" hidden>
+    <h2 class="sr">Beneath Old Trafford</h2>
+    <div class="sr">“You’re all right, love. He knows where I am.” Jean, Lost Property, Room 05.</div>
+    <button id="bell" type="button" aria-label="Ring the bell" title="Please don’t ring the bell"></button>
+    <a id="claim" href="reader/?entrance=1#p7" aria-label="Read Jean’s entry for Finn on page seven" title="Open LP 118"></a>
+    <div role="status" id="reply"></div>
+  </div>
+  <div class="bottom">
+   <button type="button" id="play" class="play" disabled><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4L20 12L7 20Z"/><path class="pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/><path class="again" d="M4 10A8 8 0 1 1 6 18 M4 4V10H10"/></svg></span><span id="act">Play descent</span></button>
+   <button id="hint" type="button" aria-label="Scroll or press here to follow the mitten"><span class="mouse"></span><span id="tip">Scroll to descend</span></button>
+   <button type="button" id="skip" title="Jump to the counter">Skip to Jean</button>
+   <a class="slip" id="find" href="reader/?entrance=1#p7" hidden><span>LP 118</span> Lost Property · p. 7</a>
+   <a class="directory" id="map" href="reader/?entrance=1#p12" hidden>Room directory</a>
+  </div>
+  <div id="track"><input id="line" type="range" aria-label="Descent position" min="0" max="1000" step="1" value="0"></div>
+  <div class="sr" id="announce" aria-live="polite"></div>
+  <noscript>Please open this file in a browser with JavaScript enabled.</noscript>
+ </div>
+</main>
+<dialog id="book" aria-label="The Christmas number">
+ <div class="toolbar">
+  <button type="button" id="return">Jean’s counter</button>
+  <select aria-label="Go to page" id="jump"></select>
+  <button type="button" id="zoom">Enlarge</button>
+ </div>
+ <div id="sheetbox"><div id="leaves"></div></div>
+ <div class="footbar">
+  <button id="prev" type="button">Previous</button>
+  <span id="num" aria-live="polite"></span>
+  <button id="next" type="button">Next</button>
+ </div>
+</dialog>
+
+<script src="edition.js"></script>
+<script src="scene.js"></script>
+<script src="sound.js"></script>
+<script src="entrance.js"></script>
+<script src="reader/reader.js"></script>
+</body>
+</html>
