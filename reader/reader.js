@@ -1,7 +1,7 @@
 (()=>{
  // Next-issue acquisition — bump these two lines at each release.
- const SUBSCRIBE_URL='https://unitedapparently.substack.com/subscribe';
- const NEXT_LABEL='Get No. 02 free';
+ const SUBSCRIBE_URL='/02/#p1';
+ const NEXT_LABEL='Read No. 02';
  const by=id=>document.getElementById(id),dlg=by('book'),jump=by('jump'),fold=by('leaves'),box=by('sheetbox');
  const getnext=by('getnext');
  if(getnext){getnext.href=SUBSCRIBE_URL;getnext.textContent=NEXT_LABEL}

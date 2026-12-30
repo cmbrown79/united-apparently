@@ -16,9 +16,9 @@
  }
  function updateBookmark(){
   last=portableBookmark;
-  read.href='reader/?entrance=1#p'+(last||1);
-  linkTag();read.querySelector('span').textContent=last?'Resume · p. '+last:'Read the issue';
-  read.setAttribute('aria-label',last?'Carry on reading at page '+last:'Read the issue');
+  read.href=last?'reader/?entrance=1#p'+last:'/02/#p1';
+  linkTag();read.querySelector('span').textContent=last?'Resume · p. '+last:'Read No. 02';
+  read.setAttribute('aria-label',last?'Carry on reading at page '+last:'Read No. 02');
  }
  updateBookmark();
  window.onOpenBook=()=>{if(flow)run();if(foley.enabled){foley.mute();paintSound()}};
@@ -27,7 +27,7 @@
  function indicator(){
   const end=progress>=.996;
   let next=flow?'Pause':end?'Replay':progress>.015?'Continue':'Play descent';
-  let label=end||progress<.08?'Nº 01 <i>/</i> Christmas 2026':progress<.206?'Stretford End':progress<.365?'Row H <i>/</i> Seat 18':progress<.692?'Beneath Old Trafford':'Room 05 <i>/</i> Lost Property';
+  let label=end||progress<.08?'Nº 02 <i>/</i> The Six-Pointer':progress<.206?'Stretford End':progress<.365?'Row H <i>/</i> Seat 18':progress<.692?'Beneath Old Trafford':'Room 05 <i>/</i> Lost Property';
   const update=next+label+String(progress>.04);
   if(state!==update){
    by('act').textContent=next;
@@ -98,7 +98,7 @@
  function run(){
   if(!ready)return;
   if(flow){stop();target=progress;if(motion.matches)setTarget(progress<.5?0:1,true);draw();return}
-  if(progress>=.996){progress=target=0;last=0;read.href='reader/?entrance=1#p1';read.querySelector('span').textContent='Read the issue';read.setAttribute('aria-label','Read the issue');linkTag();push()}
+  if(progress>=.996){progress=target=0;last=0;read.href='/02/#p1';read.querySelector('span').textContent='Read No. 02';read.setAttribute('aria-label','Read No. 02');linkTag();push()}
   seconds=progress<=.001?0:timeAt(progress);started=performance.now()-1000*seconds;
   flow=true;manual=false;draw();request()
  }
