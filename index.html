@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="finn.svg">
 <link rel="preload" href="art/trafford.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="entrance.css">
+<link rel="stylesheet" href="/shelf.css">
 <link rel="stylesheet" href="reader/reader.css">
 </head>
 <body>
@@ -33,6 +34,10 @@
     <button id="bell" type="button" aria-label="Ring the bell" title="Please don’t ring the bell"></button>
     <a id="claim" href="reader/?entrance=1#p7" aria-label="Read Jean’s entry for Finn on page seven" title="Open LP 118"></a>
     <div role="status" id="reply"></div>
+    <button type="button" id="issues" hidden aria-haspopup="dialog" aria-controls="archive" aria-label="Back issues on Jean’s shelf">
+      <span id="copies" aria-hidden="true"></span>
+      <span class="plate">Back issues</span>
+    </button>
   </div>
   <div class="bottom">
    <button type="button" id="play" class="play" disabled><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4L20 12L7 20Z"/><path class="pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/><path class="again" d="M4 10A8 8 0 1 1 6 18 M4 4V10H10"/></svg></span><span id="act">Play descent</span></button>
@@ -43,9 +48,15 @@
   </div>
   <div id="track"><input id="line" type="range" aria-label="Descent position" min="0" max="1000" step="1" value="0"></div>
   <div class="sr" id="announce" aria-live="polite"></div>
-  <noscript>Please open this file in a browser with JavaScript enabled.</noscript>
+  <noscript><a href="/02/#p1">Read No. 02 · The Six-Pointer</a></noscript>
  </div>
 </main>
+<dialog id="archive" aria-labelledby="shelf-title">
+  <form method="dialog"><button type="submit" autofocus aria-label="Close shelf">×</button></form>
+  <p class="room">Room 05 · Lost Property</p>
+  <h2 id="shelf-title">Jean’s shelf</h2>
+  <ul id="numbers"></ul>
+</dialog>
 <dialog id="book" aria-label="The Christmas number">
  <div class="toolbar">
   <button type="button" id="return">Jean’s counter</button>
@@ -66,10 +77,11 @@
  </div>
 </dialog>
 
+<script src="/issues.js"></script>
 <script src="edition.js"></script>
 <script src="scene.js"></script>
 <script src="sound.js"></script>
-<script src="entrance.js?no=02"></script>
-<script src="reader/reader.js?no=02"></script>
+<script src="entrance.js?shelf=1"></script>
+<script src="reader/reader.js?shelf=1"></script>
 </body>
 </html>

@@ -2,9 +2,14 @@
  // Next-issue acquisition — bump these two lines at each release.
  const SUBSCRIBE_URL='https://unitedapparently.substack.com/subscribe';
  const NEXT_LABEL='Get No. 03 free';
+ const catalog=window.UAIssues,idOfIssue=location.pathname.split('/')[1];
  const by=id=>document.getElementById(id),dlg=by('book'),jump=by('jump'),fold=by('leaves'),box=by('sheetbox');
  const getnext=by('getnext');
- if(getnext){getnext.href=SUBSCRIBE_URL;getnext.textContent=NEXT_LABEL}
+ if(getnext){
+  const backIssue=catalog && catalog.current!==idOfIssue;
+  getnext.href=backIssue?catalog.url:SUBSCRIBE_URL;
+  getnext.textContent=backIssue?catalog.label:NEXT_LABEL;
+ }
  let current=1,first=1,end=1,closingFromPop=false;
  for(const page of plates)jump.add(new Option(String(page.n).padStart(2,'0')+'   '+page.title,page.n));
  function syncURL(n,mode){
@@ -16,7 +21,7 @@
  }
  function openPage(n,mode='push'){
   if(!Number.isInteger(n)||n<1||n>plates.length)return;
-  current=n;
+  current=n;catalog?.remember(idOfIssue,n);
   if(!dlg.open){dlg.showModal()}
   const two=innerWidth>innerHeight*1.01&&innerWidth>670&&n!==1&&n!==plates.length;
   first=two?n-n%2:n;end=two?first+1:first;

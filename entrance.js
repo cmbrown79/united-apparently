@@ -2,6 +2,10 @@
  'use strict';
  const by=id=>document.getElementById(id);
  const line=by('line'), hint=by('hint'), shelf=by('shelf'), stage=by('stage'), play=by('play'), sound=by('sound'), home=by('home'), read=by('read');
+ const latest=window.UAIssues;
+ const readLabel=latest?.label || read.querySelector('span').textContent;
+ const readUrl=latest?.url || read.href;
+ const issueMark=latest?.mark || by('mark').innerHTML;
  const motion=matchMedia('(prefers-reduced-motion: reduce)'), {make,art,atTime,timeAt}=MittenStory;
  const theEnd=()=>location.hash==='#counter';
  let progress=theEnd()?1:0,target=progress,last=0,flow=false,seconds=0,started=0,prev=0,frame=0,renderer,ready=false,anchor=0,state='',manual=false;
@@ -10,15 +14,15 @@
  function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}
  function linkTag(){
   const tag=by('claim');
-  tag.href=last?read.href:'reader/?entrance=1#p7';
-  tag.title=last?'Resume · p. '+last:'Open LP 118';
-  tag.setAttribute('aria-label',last?'Resume at page '+last:'Read Jean’s entry for Finn on page seven');
+  tag.href='reader/?entrance=1#p'+(last||7);
+  tag.title=last?'Resume No. 01 · p. '+last:'Open LP 118';
+  tag.setAttribute('aria-label',last?'Resume No. 01 at page '+last:'Read Jean’s entry for Finn on page seven');
  }
  function updateBookmark(){
   last=portableBookmark;
-  read.href=last?'reader/?entrance=1#p'+last:'/02/#p1';
-  linkTag();read.querySelector('span').textContent=last?'Resume · p. '+last:'Read No. 02';
-  read.setAttribute('aria-label',last?'Carry on reading at page '+last:'Read No. 02');
+  read.href=readUrl;
+  linkTag();read.querySelector('span').textContent=readLabel;
+  read.setAttribute('aria-label',readLabel);
  }
  updateBookmark();
  window.onOpenBook=()=>{if(flow)run();if(foley.enabled){foley.mute();paintSound()}};
@@ -27,7 +31,7 @@
  function indicator(){
   const end=progress>=.996;
   let next=flow?'Pause':end?'Replay':progress>.015?'Continue':'Play descent';
-  let label=end||progress<.08?'Nº 02 <i>/</i> The Six-Pointer':progress<.206?'Stretford End':progress<.365?'Row H <i>/</i> Seat 18':progress<.692?'Beneath Old Trafford':'Room 05 <i>/</i> Lost Property';
+  let label=end||progress<.08?issueMark:progress<.206?'Stretford End':progress<.365?'Row H <i>/</i> Seat 18':progress<.692?'Beneath Old Trafford':'Room 05 <i>/</i> Lost Property';
   const update=next+label+String(progress>.04);
   if(state!==update){
    by('act').textContent=next;
@@ -98,7 +102,7 @@
  function run(){
   if(!ready)return;
   if(flow){stop();target=progress;if(motion.matches)setTarget(progress<.5?0:1,true);draw();return}
-  if(progress>=.996){progress=target=0;last=0;read.href='/02/#p1';read.querySelector('span').textContent='Read No. 02';read.setAttribute('aria-label','Read No. 02');linkTag();push()}
+  if(progress>=.996){progress=target=0;portableBookmark=0;updateBookmark();push()}
   seconds=progress<=.001?0:timeAt(progress);started=performance.now()-1000*seconds;
   flow=true;manual=false;draw();request()
  }
@@ -138,7 +142,7 @@
   clearTimeout(hide);hide=setTimeout(()=>{t.textContent=''},3600)
  };
  addEventListener('keydown',e=>{
-  if(by('book').open)return;if(e.ctrlKey||e.altKey||e.metaKey||e.target===line)return;
+  if(by('book').open||by('archive').open)return;if(e.ctrlKey||e.altKey||e.metaKey||e.target===line)return;
   let act=({Home:()=>setTarget(0,true),End:()=>setTarget(1,true),ArrowRight:()=>setTarget(progress+.043),ArrowLeft:()=>setTarget(progress-.043),Escape:()=>{if(flow)run()}})[e.key];
   if(e.code==='Space'&&!e.target.closest('button,a'))act=run;
   if(act){e.preventDefault();act()}else if(['PageDown','PageUp','ArrowUp','ArrowDown'].includes(e.key))pauseScroll(e)
@@ -151,6 +155,7 @@
    size();draw();by('loading').hidden=true;play.disabled=false
  }).catch(err=>{
   console.error(err);
-  by('loading').innerHTML='<a class="ticket" href="reader/?entrance=1#p7">Open Lost Property · p. 7</a>'
+   const fallback=read.cloneNode(true);fallback.removeAttribute('id');
+   by('loading').replaceChildren(fallback);by('shelf').hidden=false;by('issues').hidden=!latest
  })
 })();
