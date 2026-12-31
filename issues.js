@@ -3,6 +3,7 @@
 window.UAIssues=(()=>{
  'use strict';
  const issues=[
+  {no:'nye',special:'NYE Special',title:'Save the Clean Sheet. Save the Club.',date:'31 Dec 2026',pages:12,cover:'p-01.jpg'},
   {no:'02',title:'The Six-Pointer',date:'30 Dec 2026',pages:24},
   {no:'01',title:'The Christmas Number',date:'25 Dec 2026',pages:28}
  ];
@@ -40,7 +41,7 @@ window.UAIssues=(()=>{
  function cover(issue){
   const img=el('img');
   img.alt='';img.width=150;img.height=243;img.decoding='async';img.loading='lazy';
-  img.src=(issue.no==='01'?'/issue/':path(issue))+'p-01.webp';
+  img.src=(issue.no==='01'?'/issue/':path(issue))+(issue.cover||'p-01.webp');
   return img;
  }
  const by=id=>document.getElementById(id);
@@ -53,13 +54,13 @@ window.UAIssues=(()=>{
    const item=el('li'),a=el('a','copy'),n=page(issue);
    a.href=link(issue);
    a.append(el('span','stamp',issue===latest?'Current issue':'Back issue'),cover(issue),
-    el('strong','', 'No. '+issue.no+' · '+issue.title),
+    el('strong','', (issue.special||'No. '+issue.no)+' · '+issue.title),
     el('span','date',issue.date+' · '+issue.pages+' pages'));
    item.append(a);
    if(n){
     const resume=el('a','resume','Resume · p. '+n);
     resume.href=link(issue,n);
-    resume.setAttribute('aria-label','Resume No. '+issue.no+' at page '+n);
+    resume.setAttribute('aria-label','Resume '+(issue.special||'No. '+issue.no)+' at page '+n);
     item.append(resume);
    }
    return item;
@@ -78,6 +79,6 @@ window.UAIssues=(()=>{
    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
   });
  }
- return {current:latest.no,url,label:'Read No. '+latest.no,
-  mark:'Nº '+latest.no+' <i>/</i> '+latest.title,redirecting,remember};
+ return {current:latest.no,url,label:latest.special?'Read '+latest.special:'Read No. '+latest.no,
+  mark:latest.special||'Nº '+latest.no+' <i>/</i> '+latest.title,redirecting,remember};
 })();

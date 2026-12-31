@@ -95,3 +95,7 @@ html:has(#archive[open]){overflow:hidden}
  #numbers .copy strong{font-size:18px;padding-top:6px}
  #numbers .copy img{width:min(23dvh,88px)}
 }
+
+@media(min-width:630px){#numbers:has(li:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:629px){#numbers:has(li:nth-child(3):last-child) li:first-child{grid-column:1/-1}}
+@media(max-width:359px){.ticket{padding-inline:9px;font-size:15px}.ticket svg{display:none}}
