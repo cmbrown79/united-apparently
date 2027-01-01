@@ -82,3 +82,10 @@ window.UAIssues=(()=>{
  return {current:latest.no,url,label:latest.special?'Read '+latest.special:'Read No. '+latest.no,
   mark:latest.special||'Nº '+latest.no+' <i>/</i> '+latest.title,redirecting,remember};
 })();
+
+// Shared by the entrance and every reader, including deep-linked book pages.
+if (!window.UAIssues.redirecting) {
+ const wire = document.createElement('script');
+ wire.src = '/stop-press/press.js?v=1';
+ document.head.append(wire);
+}

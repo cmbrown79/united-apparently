@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "fixture-pl-2026-brighton-hove-albion-away",
+      "at": "2027-01-01T19:38:50Z",
+      "tag": "Fixture",
+      "headline": "Brighton & Hove Albion v Manchester United",
+      "body": "Premier League. Kick-off on 02 January 2027 at 12:30 GMT.",
+      "sources": [
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/matches/mens-team/fixtures?mode=all-teams&month=2027-01"
+        },
+        {
+          "name": "Brighton & Hove Albion",
+          "url": "https://www.brightonandhovealbion.com/match-centre?gameId=2645378"
+        }
+      ],
+      "expires": "2027-01-02T12:30:00Z"
+    },
+    {
+      "id": "result-pl-2026-sunderland-home",
+      "at": "2027-01-01T19:38:50Z",
+      "tag": "Full time",
+      "headline": "Manchester United 2–0 Sunderland",
+      "body": "Premier League. Full time on 30 December 2026.",
+      "sources": [
+        {
+          "name": "Premier League",
+          "url": "https://www.premierleague.com/ar/news/4813854/sunderland-beaten-at-old-trafford"
+        },
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/matches/mens-team/fixtures?mode=all-teams&month=2026-12"
+        }
+      ]
+    },
+    {
+      "id": "result-pl-2026-nottingham-forest-home",
+      "at": "2027-01-01T19:38:50Z",
+      "tag": "Full time",
+      "headline": "Manchester United 2–0 Nottingham Forest",
+      "body": "Premier League. Full time on 27 December 2026.",
+      "sources": [
+        {
+          "name": "Premier League",
+          "url": "https://www.premierleague.com/en/news/4778208/rashford-helps-man-utd-beat-forest-to-move-off-bottom"
+        },
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/matches/mens-team/fixtures?mode=all-teams&month=2026-12"
+        }
+      ]
+    }
+  ]
+}
