@@ -25,7 +25,7 @@
     + ".ua-socials-fixed{position:absolute;left:var(--margin,20px);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:5}"
     + ".ua-socials-dialog{justify-content:center;margin:4px 0 2px}"
     + "@media (max-width:560px){.ua-socials{gap:12px}.ua-socials a{width:17px;height:17px}"
-    + ".ua-socials-fixed{bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}";
+    + ".ua-socials-fixed{bottom:calc(env(safe-area-inset-bottom,0px) + 124px)}}";
 
   function build(extraClass) {
     var nav = document.createElement("nav");
