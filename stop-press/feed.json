@@ -2,6 +2,38 @@
   "version": 1,
   "items": [
     {
+      "id": "coverage-pl-2026-brighton-hove-albion-away",
+      "at": "2027-01-01T19:47:47Z",
+      "tag": "Match guide",
+      "headline": "How to follow Brighton & Hove Albion v Manchester United",
+      "body": "TNT Sports 1 and HBO Max will show the match in the UK. Kick-off is 12:30 GMT on Saturday 2 January. United’s Match Centre will carry live radio commentary.",
+      "sources": [
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/news/how-to-watch-and-follow-brighton-v-united"
+        }
+      ],
+      "expires": "2027-01-02T12:30:00Z"
+    },
+    {
+      "id": "calendar-pl-winter-2027",
+      "at": "2027-01-01T19:47:47Z",
+      "tag": "League diary",
+      "headline": "Premier League winter window opens",
+      "body": "The transfer window runs from Friday 1 January to 23:00 GMT on Monday 1 February 2027.",
+      "expires": "2027-02-01T23:00:00Z",
+      "sources": [
+        {
+          "name": "Premier League",
+          "url": "https://www.premierleague.com/en/news/4508636/january-2027-transfer-window-all-you-need-to-know/"
+        },
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/news/january-transfer-window-officially-opens"
+        }
+      ]
+    },
+    {
       "id": "fixture-pl-2026-brighton-hove-albion-away",
       "at": "2027-01-01T19:38:50Z",
       "tag": "Fixture",
