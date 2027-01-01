@@ -3,6 +3,7 @@
 window.UAIssues=(()=>{
  'use strict';
  const issues=[
+  {no:'03',title:'Half & Half',date:'2 Jan 2027',pages:12,cover:'p-01.jpg'},
   {no:'nye',special:'NYE Special',title:'Save the Clean Sheet. Save the Club.',date:'31 Dec 2026',pages:12,cover:'p-01.jpg'},
   {no:'02',title:'The Six-Pointer',date:'30 Dec 2026',pages:24},
   {no:'01',title:'The Christmas Number',date:'25 Dec 2026',pages:28}
