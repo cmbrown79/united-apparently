@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "fixture-pl-2026-newcastle-united-home",
+      "at": "2027-01-02T13:01:02Z",
+      "tag": "Fixture",
+      "headline": "Manchester United v Newcastle United",
+      "body": "Premier League. Kick-off on 07 January 2027 at 20:00 GMT.",
+      "sources": [
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/matches/mens-team/fixtures?mode=all-teams&month=2027-01"
+        }
+      ],
+      "expires": "2027-01-07T20:00:00Z"
+    },
+    {
       "id": "lineup-pl-2026-brighton-hove-albion-away",
       "at": "2027-01-02T12:03:14Z",
       "tag": "Starting XI",
