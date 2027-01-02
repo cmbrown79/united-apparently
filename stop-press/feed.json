@@ -2,6 +2,23 @@
   "version": 1,
   "items": [
     {
+      "id": "result-pl-2026-brighton-hove-albion-away",
+      "at": "2027-01-02T15:04:07Z",
+      "tag": "Full time",
+      "headline": "Brighton & Hove Albion 4–2 Manchester United",
+      "body": "Premier League. Full time on 02 January 2027.",
+      "sources": [
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/news/report-brighton-v-united-2-jan-2027"
+        },
+        {
+          "name": "Brighton & Hove Albion",
+          "url": "https://www.brightonandhovealbion.com/match-centre?gameId=2645378"
+        }
+      ]
+    },
+    {
       "id": "fixture-pl-2026-newcastle-united-home",
       "at": "2027-01-02T13:01:02Z",
       "tag": "Fixture",
