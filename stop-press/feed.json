@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "lineup-pl-2026-brighton-hove-albion-away",
+      "at": "2027-01-02T12:03:14Z",
+      "tag": "Starting XI",
+      "headline": "United name their XI to face Brighton & Hove Albion",
+      "body": "The official starting XI is available for the Premier League match on 02 January 2027 at 12:30 GMT.",
+      "sources": [
+        {
+          "name": "Manchester United",
+          "url": "https://www.manutd.com/en/news/pochettino-names-side-for-brighton-away-jan-2027"
+        }
+      ],
+      "expires": "2027-01-02T12:30:00Z"
+    },
+    {
       "id": "coverage-pl-2026-brighton-hove-albion-away",
       "at": "2027-01-01T19:47:47Z",
       "tag": "Match guide",
